@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.VmaxNet" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vmx_primary</item>
+        <item name="colorPrimaryVariant">@color/vmx_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/vmx_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/vmx_bg_start</item>
+        <item name="android:navigationBarColor">@color/vmx_surface_soft</item>
+    </style>
+</resources>

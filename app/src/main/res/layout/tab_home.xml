@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_avatar"
+                android:gravity="center"
+                android:text="C"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Boa noite,"
+                    android:textColor="@color/vmx_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Carlos"
+                    android:textColor="@android:color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHomeServiceStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_connected"
+                android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="5dp"
+                android:text="Conectado"
+                android:textColor="@color/vmx_success"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_surface_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Minha Fatura"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHomeInvoiceStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Aberta"
+                android:textColor="@color/vmx_warning"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHomeInvoiceAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="R$ 149,90"
+                android:textColor="@android:color/white"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHomeInvoiceDue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vencimento: 19/02/2026"
+                android:textColor="@color/vmx_text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnHomeCopyPix"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_primary"
+                    android:drawableStart="@android:drawable/ic_menu_set_as"
+                    android:text="Copiar Pix"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/btnHomePay"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_outline"
+                    android:drawableStart="@android:drawable/ic_menu_send"
+                    android:text="Pagar agora"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Minha Internet"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvHomeSpeed"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_surface_chip"
+                    android:gravity="center"
+                    android:text="600\nMbps"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHomeLatency"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_surface_chip"
+                    android:gravity="center"
+                    android:text="8ms\nLatencia"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHomeQuality"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_surface_chip"
+                    android:gravity="center"
+                    android:text="Excelente\nQualidade"
+                    android:textAlignment="center"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Eventos e Avisos"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHomeEventPrimary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_warning"
+                android:padding="10dp"
+                android:text="Manutencao programada\nAtualizacao de equipamentos na regiao Sul"
+                android:textColor="@color/vmx_warning" />
+
+            <TextView
+                android:id="@+id/tvHomeEventSecondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_success"
+                android:padding="10dp"
+                android:text="Rede estavel\nTodos os servicos operando normalmente na sua regiao"
+                android:textColor="@color/vmx_success" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:drawableStart="@android:drawable/ic_menu_compass"
+            android:drawablePadding="6dp"
+            android:text="Acoes Rapidas"
+            android:textColor="@android:color/white"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:columnCount="3"
+            android:rowCount="3">
+
+            <TextView android:id="@+id/actionSecondVia" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_agenda" android:text="Segunda via" />
+            <TextView android:id="@+id/actionCopyPix" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_set_as" android:text="Copiar Pix" />
+            <TextView android:id="@+id/actionWifi" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_lock_lock" android:text="Senha Wi-Fi" />
+            <TextView android:id="@+id/actionReiniciar" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_popup_sync" android:text="Reiniciar" />
+            <TextView android:id="@+id/actionDispositivos" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_sort_by_size" android:text="Dispositivos" />
+            <TextView android:id="@+id/actionChamado" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_dialog_email" android:text="Chamado" />
+            <TextView android:id="@+id/actionVisita" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_my_calendar" android:text="Visita tecnica" />
+            <TextView android:id="@+id/actionUpgrade" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_upload" android:text="Upgrade" />
+            <TextView android:id="@+id/actionInfoPagamento" style="@style/VmxQuickAction" android:drawableTop="@android:drawable/ic_menu_info_details" android:text="Inf. pagamento" />
+        </GridLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

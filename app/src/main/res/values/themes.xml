@@ -1,0 +1,32 @@
+<resources>
+    <style name="Theme.VmaxNet" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vmx_primary</item>
+        <item name="colorPrimaryVariant">@color/vmx_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/vmx_secondary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/vmx_bg_start</item>
+        <item name="android:navigationBarColor">@color/vmx_surface_soft</item>
+    </style>
+
+    <style name="VmxQuickAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">84dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_surface_card</item>
+        <item name="android:drawableTint">@color/vmx_primary</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="VmxBar">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">3dp</item>
+        <item name="android:background">@drawable/bg_button_primary</item>
+    </style>
+</resources>
