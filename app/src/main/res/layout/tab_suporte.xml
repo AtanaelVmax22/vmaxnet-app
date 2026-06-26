@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tabSupportScrollRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -8,34 +9,48 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="96dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableStart="@android:drawable/ic_menu_call"
+            android:drawableStart="@drawable/ic_fa_headset"
             android:drawablePadding="6dp"
             android:text="Suporte"
-            android:textColor="@android:color/white"
+            android:textColor="@color/vmx_text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Fale com nossa equipe e acompanhe seus chamados em tempo real."
+            android:textColor="@color/vmx_text_secondary"
+            android:textSize="12sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+            android:background="@drawable/bg_surface_card"
+            android:orientation="horizontal"
+            android:padding="10dp">
 
             <Button
                 android:id="@+id/btnSupportWhatsapp"
                 android:layout_width="0dp"
                 android:layout_height="44dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_button_outline"
-                android:drawableStart="@android:drawable/ic_menu_send"
+                android:background="@drawable/bg_button_support_whatsapp"
+                android:drawableStart="@drawable/ic_fa_comment_dots"
+                android:drawablePadding="6dp"
+                android:drawableTint="@android:color/white"
                 android:text="WhatsApp"
                 android:textAllCaps="false"
-                android:textColor="@android:color/white" />
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnSupportChat"
@@ -44,39 +59,244 @@
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_button_outline"
-                android:drawableStart="@android:drawable/ic_dialog_email"
+                android:drawableStart="@drawable/ic_fa_headset"
+                android:drawablePadding="6dp"
+                android:drawableTint="@color/vmx_text_primary"
                 android:text="Chat"
                 android:textAllCaps="false"
-                android:textColor="@android:color/white" />
+                android:textColor="@color/vmx_text_primary"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btnSupportNewTicket"
-            android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_button_primary"
-            android:drawableStart="@android:drawable/ic_input_add"
-            android:text="+ Abrir novo chamado"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white" />
-
         <LinearLayout
-            android:id="@+id/listSupportTickets"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_surface_chip"
+            android:orientation="horizontal"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/chipSupportTickets"
+                style="@style/VmxFilterChipActive"
+                android:layout_width="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Chamados" />
+
+            <TextView
+                android:id="@+id/chipSupportFaq"
+                style="@style/VmxFilterChip"
+                android:layout_width="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="FAQ" />
+
+            <TextView
+                android:id="@+id/chipSupportChat"
+                style="@style/VmxFilterChip"
+                android:layout_width="0dp"
+                android:layout_marginEnd="0dp"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Chat" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSupportSectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="vertical" />
+            android:textColor="@color/vmx_text_secondary"
+            android:textSize="12sp" />
 
-        <Button
-            android:id="@+id/btnSupportScheduleVisit"
+        <LinearLayout
+            android:id="@+id/supportTicketsContent"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_button_outline"
-            android:drawableStart="@android:drawable/ic_menu_my_calendar"
-            android:text="Agendar visita tecnica"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnSupportNewTicket"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_primary"
+                android:drawableStart="@drawable/ic_fa_comment_dots"
+                android:drawablePadding="6dp"
+                android:text="Abrir novo chamado"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:drawableStart="@drawable/ic_fa_list"
+                android:drawablePadding="6dp"
+                android:text="Seus chamados"
+                android:textColor="@color/vmx_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/listSupportTickets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/supportFaqContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_fa_circle_info"
+                android:drawablePadding="6dp"
+                android:text="Perguntas frequentes"
+                android:textColor="@color/vmx_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSupportFaqSearch"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_support_search"
+                android:drawableStart="@drawable/ic_fa_magnifying_glass"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/vmx_text_secondary"
+                android:hint="Buscar pergunta..."
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/vmx_text_primary"
+                android:textColorHint="@color/vmx_text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/listSupportFaqs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/supportChatContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvSupportChatInlineTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_fa_comment_dots"
+                android:drawablePadding="6dp"
+                android:text="Chat VMAXNET"
+                android:textColor="@color/vmx_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/supportChatCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_surface_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_fa_circle_info"
+                    android:drawablePadding="6dp"
+                    android:text="Atendimento em tempo real"
+                    android:textColor="@color/vmx_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <ScrollView
+                    android:id="@+id/supportChatMessagesScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="520dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_support_search"
+                    android:fillViewport="true"
+                    android:overScrollMode="never"
+                    android:padding="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/listSupportChatMessages"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etSupportChatMessage"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_support_search"
+                        android:hint="Digite sua mensagem..."
+                        android:imeOptions="actionSend"
+                        android:inputType="textCapSentences|textAutoCorrect"
+                        android:maxLines="1"
+                        android:minLines="1"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textColorHint="@color/vmx_text_secondary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnSupportChatSend"
+                        android:layout_width="92dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:drawableStart="@drawable/ic_fa_right_to_bracket"
+                        android:drawablePadding="5dp"
+                        android:drawableTint="@android:color/white"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="Enviar"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

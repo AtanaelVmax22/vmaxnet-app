@@ -1,6 +1,11 @@
 *.iml
 .gradle
 /local.properties
+/.idea/
+/node_modules/
+/test-results/
+/.tmp_*.js
+/vmaxnet-sua-rede-seu-controle/
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml

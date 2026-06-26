@@ -9,42 +9,84 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="96dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_fa_user_gear"
+            android:drawablePadding="6dp"
+            android:text="Perfil"
+            android:textColor="@color/vmx_text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Seus dados cadastrais e preferencias da conta."
+            android:textColor="@color/vmx_text_secondary"
+            android:textSize="12sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface_card"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:padding="14dp">
 
             <TextView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
+                android:id="@+id/tvProfileAvatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 android:background="@drawable/bg_avatar"
                 android:gravity="center"
                 android:text="C"
                 android:textColor="@android:color/white"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tvProfileName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Carlos Eduardo Silva"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/vmx_text_primary"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvProfileSince"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cliente desde marco de 2022"
+                    android:text="Cliente desde 2022"
                     android:textColor="@color/vmx_text_secondary" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvProfileContractStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_surface_chip"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="Status: -"
+                android:textColor="@color/vmx_text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -59,15 +101,198 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Meus Dados"
-                android:textColor="@android:color/white"
+                android:textColor="@color/vmx_text_primary"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="CPF: 123.456.789-00\nEmail: carlos.silva@email.com\nTelefone: (11) 99876-5432\nEndereco: Rua das Flores"
-                android:textColor="@android:color/white" />
+                android:background="@drawable/bg_surface_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_fa_user_gear"
+                    android:tint="@color/vmx_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CPF/CNPJ"
+                        android:textColor="@color/vmx_text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileCpfValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_surface_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_fa_comment_dots"
+                    android:tint="@color/vmx_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Email"
+                        android:textColor="@color/vmx_text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileEmailValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_surface_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_fa_headset"
+                    android:tint="@color/vmx_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Telefone"
+                        android:textColor="@color/vmx_text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfilePhoneValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_surface_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_fa_house"
+                    android:tint="@color/vmx_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Endereco"
+                        android:textColor="@color/vmx_text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileAddressValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_surface_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_fa_calendar_days"
+                    android:tint="@color/vmx_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cliente desde"
+                        android:textColor="@color/vmx_text_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tvProfileClientSinceValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="@color/vmx_text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -82,7 +307,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Preferencias"
-                android:textColor="@android:color/white"
+                android:textColor="@color/vmx_text_primary"
                 android:textStyle="bold" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
@@ -91,16 +316,76 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Tema escuro"
-                android:textColor="@android:color/white"
+                android:textColor="@color/vmx_text_primary"
                 app:trackTint="@color/bottom_nav_tint" />
 
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/switchNotifications"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Notificacoes"
-                android:textColor="@android:color/white"
+                android:text="Notificacoes do app"
+                android:textColor="@color/vmx_text_primary"
                 app:trackTint="@color/bottom_nav_tint" />
+
+            <Button
+                android:id="@+id/btnTestNotification"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_outline"
+                android:drawableStart="@drawable/ic_fa_circle_info"
+                android:drawablePadding="8dp"
+                android:text="Testar notificacao"
+                android:textAllCaps="false"
+                android:textColor="@color/vmx_text_primary" />
+
+            <Button
+                android:id="@+id/btnChangeAppPassword"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_outline"
+                android:drawableStart="@drawable/ic_fa_lock"
+                android:drawablePadding="8dp"
+                android:text="Alterar senha do app"
+                android:textAllCaps="false"
+                android:textColor="@color/vmx_text_primary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                style="@style/VmxMenuItem"
+                android:drawableStart="@drawable/ic_fa_rocket"
+                android:drawablePadding="8dp"
+                android:text="Clube VMAXNET\nParcerias e cupons" />
+            <TextView
+                style="@style/VmxMenuItem"
+                android:drawableStart="@drawable/ic_fa_circle_check"
+                android:drawablePadding="8dp"
+                android:text="Indique e Ganhe\nCompartilhe e ganhe descontos" />
+
+            <TextView
+                style="@style/VmxMenuItem"
+                android:drawableStart="@drawable/ic_fa_file_invoice_dollar"
+                android:drawablePadding="8dp"
+                android:text="Contratos e Termos\nDocumentos do servico" />
+            <TextView
+                style="@style/VmxMenuItem"
+                android:drawableStart="@drawable/ic_fa_lock"
+                android:drawablePadding="8dp"
+                android:text="Privacidade (LGPD)\nDados, consentimentos" />
+            <TextView
+                style="@style/VmxMenuItem"
+                android:drawableStart="@drawable/ic_fa_user_gear"
+                android:drawablePadding="8dp"
+                android:text="Seguranca\nSenha, dispositivos" />
         </LinearLayout>
 
         <LinearLayout
@@ -115,15 +400,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="LGPD e Privacidade"
-                android:textColor="@android:color/white"
+                android:textColor="@color/vmx_text_primary"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="- Exportar meus dados\n- Solicitar exclusao\n- Gerenciar consentimentos"
-                android:textColor="@android:color/white" />
+                android:text="Exportar meus dados\nSolicitar exclusao\nGerenciar consentimentos"
+                android:textColor="@color/vmx_text_primary" />
         </LinearLayout>
 
         <Button
@@ -132,10 +417,20 @@
             android:layout_height="44dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_logout"
-            android:drawableStart="@android:drawable/ic_lock_power_off"
+            android:drawableStart="@drawable/ic_fa_right_to_bracket"
+            android:drawablePadding="6dp"
             android:text="Sair da conta"
             android:textAllCaps="false"
             android:textColor="@color/vmx_danger" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="VMAXNET v1.0.0 - Minha Internet"
+            android:textColor="@color/vmx_text_secondary"
+            android:textSize="12sp" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

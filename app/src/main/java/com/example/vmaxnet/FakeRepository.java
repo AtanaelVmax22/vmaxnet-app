@@ -54,11 +54,13 @@ public class FakeRepository {
 
     private double currentInvoiceAmount = 149.90;
     private String currentInvoiceDueDate = "19/02/2026";
-    private String currentInvoiceStatus = "Aberta";
+    private String currentInvoiceStatus = "Em dia";
 
     private int speedMbps = 600;
     private int latencyMs = 8;
     private String quality = "Excelente";
+    private String ssid = "VMAXNET_Carlos";
+    private String channel = "5GHz - Canal 36";
     private boolean equipmentOnline = true;
     private boolean regionalIncident = false;
 
@@ -72,9 +74,10 @@ public class FakeRepository {
         invoices.add(new Invoice("Janeiro 2026", "19/01/2026", 149.90, "Paga"));
         invoices.add(new Invoice("Dezembro 2025", "19/12/2025", 149.90, "Paga"));
         invoices.add(new Invoice("Novembro 2025", "19/11/2025", 139.90, "Paga"));
+        invoices.add(new Invoice("Outubro 2025", "19/10/2025", 139.90, "Paga"));
 
-        tickets.add(new SupportTicket("202600001", "Tecnico", "11/02/2026", "Internet lenta no periodo noturno", "Em andamento"));
-        tickets.add(new SupportTicket("202600104", "Financeiro", "05/01/2026", "Cobranca em duplicidade", "Resolvido"));
+        tickets.add(new SupportTicket("2026020001", "Tecnico", "10/02/2026", "Internet lenta no periodo noturno", "Em andamento"));
+        tickets.add(new SupportTicket("2026010042", "Financeiro", "05/01/2026", "Cobranca em duplicidade", "Resolvido"));
     }
 
     public List<Invoice> getInvoices() {
@@ -111,6 +114,14 @@ public class FakeRepository {
 
     public String getQuality() {
         return quality;
+    }
+
+    public String getSsid() {
+        return ssid;
+    }
+
+    public String getChannel() {
+        return channel;
     }
 
     public boolean isEquipmentOnline() {

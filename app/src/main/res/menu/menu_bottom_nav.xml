@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/menu_inicio"
-        android:icon="@android:drawable/ic_menu_view"
+        android:icon="@drawable/ic_fa_house"
         android:title="Inicio" />
     <item
         android:id="@+id/menu_financeiro"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/ic_fa_wallet"
         android:title="Financeiro" />
     <item
         android:id="@+id/menu_internet"
-        android:icon="@android:drawable/ic_menu_share"
+        android:icon="@drawable/ic_fa_wifi"
         android:title="Internet" />
     <item
         android:id="@+id/menu_suporte"
-        android:icon="@android:drawable/ic_menu_call"
+        android:icon="@drawable/ic_fa_headset"
         android:title="Suporte" />
     <item
         android:id="@+id/menu_perfil"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_fa_user_gear"
         android:title="Perfil" />
 </menu>

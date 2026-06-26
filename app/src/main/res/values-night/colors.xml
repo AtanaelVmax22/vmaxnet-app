@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vmx_primary">#6A0DFF</color>
+    <color name="vmx_secondary">#FF6A00</color>
+    <color name="vmx_bg_start">#0A0714</color>
+    <color name="vmx_bg_end">#120E22</color>
+    <color name="vmx_surface">#1A162A</color>
+    <color name="vmx_surface_soft">#171327</color>
+    <color name="vmx_stroke">#322A4D</color>
+    <color name="vmx_text_primary">#FFFFFFFF</color>
+    <color name="vmx_text_secondary">#A9A2C1</color>
+    <color name="vmx_success">#19D27C</color>
+    <color name="vmx_warning">#F5A623</color>
+    <color name="vmx_danger">#FF5757</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

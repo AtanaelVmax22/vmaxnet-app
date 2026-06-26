@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Preencha os dados para nossa central falar com voce pelo WhatsApp."
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etSupportName"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:hint="Nome completo"
+            android:inputType="textPersonName"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/vmx_text_primary"
+            android:textColorHint="@color/vmx_text_secondary" />
+
+        <EditText
+            android:id="@+id/etSupportPhone"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:hint="Telefone para contato"
+            android:inputType="phone"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/vmx_text_primary"
+            android:textColorHint="@color/vmx_text_secondary" />
+
+        <EditText
+            android:id="@+id/etSupportWhatsapp"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:hint="WhatsApp para atendimento"
+            android:inputType="phone"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/vmx_text_primary"
+            android:textColorHint="@color/vmx_text_secondary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="O atendimento sera feito por este WhatsApp."
+            android:textColor="@color/vmx_primary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/etSupportAddress"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="10dp"
+            android:gravity="top|start"
+            android:hint="Endereco onde o servico esta instalado"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:padding="10dp"
+            android:textColor="@color/vmx_text_primary"
+            android:textColorHint="@color/vmx_text_secondary" />
+
+    </LinearLayout>
+</ScrollView>

@@ -8,15 +8,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:paddingTop="18dp"
+        android:paddingBottom="96dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableStart="@android:drawable/ic_menu_manage"
-            android:drawablePadding="6dp"
+            android:drawableStart="@drawable/ic_fa_wallet"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/vmx_primary"
             android:text="Financeiro"
-            android:textColor="@android:color/white"
+            android:textColor="@color/vmx_text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -40,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="R$ 149,90"
-                android:textColor="@android:color/white"
+                android:textColor="@color/vmx_text_primary"
                 android:textSize="36sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -49,23 +51,98 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_surface_card"
-            android:orientation="vertical"
-            android:padding="14dp">
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Historico de faturas"
-                android:textColor="@android:color/white"
-                android:textStyle="bold" />
+                android:id="@+id/chipFinanceAll"
+                style="@style/VmxFilterChipActive"
+                android:clickable="true"
+                android:drawableStart="@android:drawable/ic_menu_agenda"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/vmx_text_secondary"
+                android:focusable="true"
+                android:text="Todas" />
 
-            <LinearLayout
-                android:id="@+id/listFinanceInvoices"
+            <TextView
+                android:id="@+id/chipFinanceOpen"
+                style="@style/VmxFilterChip"
+                android:clickable="true"
+                android:drawableStart="@android:drawable/ic_menu_recent_history"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/vmx_text_secondary"
+                android:focusable="true"
+                android:text="Abertas" />
+
+            <TextView
+                android:id="@+id/chipFinancePaid"
+                style="@style/VmxFilterChip"
+                android:clickable="true"
+                android:drawableStart="@android:drawable/checkbox_on_background"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/vmx_text_secondary"
+                android:focusable="true"
+                android:text="Pagas" />
+
+            <TextView
+                android:id="@+id/chipFinanceOverdue"
+                style="@style/VmxFilterChip"
+                android:clickable="true"
+                android:drawableStart="@android:drawable/ic_dialog_alert"
+                android:drawablePadding="4dp"
+                android:drawableTint="@color/vmx_text_secondary"
+                android:focusable="true"
+                android:text="Vencidas" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/supportPromiseCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_surface_card"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
+                android:drawableStart="@drawable/ic_fa_triangle_exclamation"
+                android:drawablePadding="6dp"
+                android:text="Promessa de pagamento"
+                android:textColor="@color/vmx_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSupportPromiseHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Solicite liberacao emergencial por 1 dia."
+                android:textColor="@color/vmx_text_secondary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSupportPromisePayment"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_primary"
+                android:drawableStart="@drawable/ic_fa_lock"
+                android:drawablePadding="6dp"
+                android:text="Solicitar liberacao emergencial"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/listFinanceInvoices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
