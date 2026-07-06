@@ -569,6 +569,8 @@ public class MainActivity extends AppCompatActivity {
                 AppPrefs.setSelectedContrato(this, selectedContrato);
                 PushRegistrationHelper.registerIfPossible(this, authToken, selectedContrato);
                 fetchRemoteData(pendingFetchAnchor, pendingFetchShowSuccessToast);
+                ensureWifiProfileLoaded(false);
+                loadRouterConnectedDevices(false);
             });
 
     private final ActivityResultLauncher<String> notificationsPermissionLauncher =
@@ -3996,7 +3998,10 @@ public class MainActivity extends AppCompatActivity {
         updateInternetSectionUI();
         renderNetwork();
         if (internetSection == InternetSection.WIFI) {
-            ensureWifiProfileLoaded(false);
+            boolean missingWifiProfile = (routerWifiSsid24 == null || routerWifiSsid24.trim().isEmpty())
+                    && (routerWifiSsid5 == null || routerWifiSsid5.trim().isEmpty());
+            ensureWifiProfileLoaded(missingWifiProfile);
+            loadRouterConnectedDevices(routerConnectedDevices.isEmpty());
         }
     }
 
@@ -4174,8 +4179,12 @@ public class MainActivity extends AppCompatActivity {
                 JSONObject root = resp.json == null ? new JSONObject() : resp.json;
                 boolean hasProfile = root.optBoolean("has_profile", false);
                 boolean applied = applyWifiProfileFromResponse(root);
+                boolean hasDevicesPayload = hasRouterConnectedDevicesPayload(root);
                 if (hasProfile || applied) {
                     wifiProfileLoadedContrato = contrato;
+                }
+                if (hasDevicesPayload) {
+                    routerConnectedDevicesLoadedContrato = contrato;
                 }
                 runOnUiThread(this::renderNetwork);
             } catch (Exception ignored) {
@@ -4279,7 +4288,8 @@ public class MainActivity extends AppCompatActivity {
         } else {
             modeCurrent = normalizeWifiMode(modeCurrent);
         }
-        applyRouterConnectedDevicesPayload(root);
+        boolean devicesChanged = applyRouterConnectedDevicesPayload(root);
+        if (devicesChanged) changed = true;
 
         if (!modeCurrent.equals(routerWifiModeCurrent)) {
             routerWifiModeCurrent = modeCurrent;
@@ -4322,12 +4332,7 @@ public class MainActivity extends AppCompatActivity {
         if (root == null) return false;
         JSONObject source = root.optJSONObject("wifi");
         if (source == null) source = root;
-        boolean hasDevicesPayload =
-                source.has("connected_devices")
-                        || root.has("connected_devices")
-                        || source.has("connected_devices_updated_at")
-                        || root.has("connected_devices_updated_at");
-        if (!hasDevicesPayload) {
+        if (!hasRouterConnectedDevicesPayload(root)) {
             return false;
         }
 
@@ -4347,6 +4352,16 @@ public class MainActivity extends AppCompatActivity {
             changed = true;
         }
         return changed;
+    }
+
+    private boolean hasRouterConnectedDevicesPayload(JSONObject root) {
+        if (root == null) return false;
+        JSONObject source = root.optJSONObject("wifi");
+        if (source == null) source = root;
+        return source.has("connected_devices")
+                || root.has("connected_devices")
+                || source.has("connected_devices_updated_at")
+                || root.has("connected_devices_updated_at");
     }
 
     private boolean applyRouterConnectedDevicesFromResponse(JSONArray array) {
@@ -5200,8 +5215,8 @@ public class MainActivity extends AppCompatActivity {
         if (value.isEmpty()) return "";
         if (value.startsWith("https://") || value.startsWith("http://")) return value;
         if (value.startsWith("//")) return "https:" + value;
-        if (value.startsWith("/")) return "https://vmaxnet.ddns.net" + value;
-        return "https://vmaxnet.ddns.net/" + value;
+        if (value.startsWith("/")) return "https://vmaxchat.vmaxnetfibra.com.br" + value;
+        return "https://vmaxchat.vmaxnetfibra.com.br/" + value;
     }
 
     private boolean isSupportMediaImage(String mediaType, String mediaName, String mediaUrl) {
@@ -7230,7 +7245,10 @@ public class MainActivity extends AppCompatActivity {
         if (itemId == R.id.menu_internet) {
             refreshWifiChangeStatusForSelectedContract(true);
             if (internetSection == InternetSection.WIFI) {
-                ensureWifiProfileLoaded(false);
+                boolean missingWifiProfile = (routerWifiSsid24 == null || routerWifiSsid24.trim().isEmpty())
+                        && (routerWifiSsid5 == null || routerWifiSsid5.trim().isEmpty());
+                ensureWifiProfileLoaded(missingWifiProfile);
+                loadRouterConnectedDevices(routerConnectedDevices.isEmpty());
             }
         }
     }
