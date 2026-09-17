@@ -3729,8 +3729,16 @@ public class MainActivity extends AppCompatActivity {
                 tvInternetRouterDevicesBody.setText("Consultando dispositivos conectados...");
                 tvInternetRouterDevicesBody.setTextColor(getColor(R.color.vmx_text_secondary));
             } else if (routerConnectedDevices.isEmpty()) {
-                tvInternetRouterDevicesBody.setText("Nenhum dispositivo consultado ainda.");
-                tvInternetRouterDevicesBody.setTextColor(getColor(R.color.vmx_warning));
+                boolean alreadyQueried = selectedContrato != null
+                        && selectedContrato.trim().equals(routerConnectedDevicesLoadedContrato);
+                tvInternetRouterDevicesBody.setText(
+                        alreadyQueried
+                                ? "Nenhum dispositivo foi informado pelo roteador neste momento."
+                                : "Nenhum dispositivo consultado ainda."
+                );
+                tvInternetRouterDevicesBody.setTextColor(
+                        getColor(alreadyQueried ? R.color.vmx_text_secondary : R.color.vmx_warning)
+                );
             } else {
                 tvInternetRouterDevicesBody.setText(formatRouterConnectedDevicesText(routerConnectedDevices));
                 tvInternetRouterDevicesBody.setTextColor(getColor(R.color.vmx_text_primary));
@@ -4117,10 +4125,10 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        requestSensitiveAccess("visualizar a senha atual do roteador", () -> {
-            internetWifiPasswordVisible = true;
-            renderNetwork();
-        });
+        // O cliente já está autenticado no aplicativo. A biometria continua
+        // obrigatória para alterar a senha, mas não bloqueia a simples consulta.
+        internetWifiPasswordVisible = true;
+        renderNetwork();
     }
 
     private void copyWifiPasswordFromCard() {
@@ -5215,8 +5223,8 @@ public class MainActivity extends AppCompatActivity {
         if (value.isEmpty()) return "";
         if (value.startsWith("https://") || value.startsWith("http://")) return value;
         if (value.startsWith("//")) return "https:" + value;
-        if (value.startsWith("/")) return "https://vmaxchat.vmaxnetfibra.com.br" + value;
-        return "https://vmaxchat.vmaxnetfibra.com.br/" + value;
+        if (value.startsWith("/")) return ApiClient.PUBLIC_BASE_URL + value;
+        return ApiClient.PUBLIC_BASE_URL + "/" + value;
     }
 
     private boolean isSupportMediaImage(String mediaType, String mediaName, String mediaUrl) {

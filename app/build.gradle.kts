@@ -22,11 +22,17 @@ android {
     }
 
     defaultConfig {
+        val vmaxchatBaseUrl = providers.gradleProperty("VMAXCHAT_BASE_URL")
+            .orElse("https://vmaxchat.vmaxnetfibra.com.br")
+            .get()
+            .trimEnd('/')
+
         applicationId = "com.example.vmaxnet"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "VMAXCHAT_BASE_URL", "\"$vmaxchatBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

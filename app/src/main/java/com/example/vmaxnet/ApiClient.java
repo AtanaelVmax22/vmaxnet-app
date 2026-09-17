@@ -19,8 +19,8 @@ import java.util.Locale;
 import java.util.Map;
 
 public final class ApiClient {
-    private static final String BASE_URL = "https://vmaxchat.vmaxnetfibra.com.br/api/mobile/v1";
-    private static final String PUBLIC_BASE_URL = "https://vmaxchat.vmaxnetfibra.com.br";
+    public static final String PUBLIC_BASE_URL = BuildConfig.VMAXCHAT_BASE_URL;
+    private static final String BASE_URL = PUBLIC_BASE_URL + "/api/mobile/v1";
     private static final int CONNECT_TIMEOUT_MS = 10000;
     private static final int READ_TIMEOUT_MS = 20000;
 

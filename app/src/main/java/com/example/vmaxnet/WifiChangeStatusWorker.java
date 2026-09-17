@@ -191,11 +191,9 @@ public class WifiChangeStatusWorker extends Worker {
         if ("succeeded".equals(status) || "rejected".equals(status)) return true;
         if ("queued".equals(status) || "running".equals(status)) return false;
         if ("failed".equals(status)) {
-            if (supportEscalated) return false;
-            String msg = messageRaw == null ? "" : messageRaw.trim().toLowerCase(Locale.ROOT);
-            return !(msg.contains("suporte")
-                    || msg.contains("manual")
-                    || msg.contains("nao foi possivel realizar a alteracao automaticamente"));
+            // O encaminhamento ao suporte encerra a tentativa automática.
+            // O protocolo deve ser notificado ao cliente, não consultado para sempre.
+            return true;
         }
         return false;
     }
